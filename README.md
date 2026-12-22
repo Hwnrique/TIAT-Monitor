@@ -21,7 +21,7 @@ Sendo ele o comando padrão para projetos em C#.
 
 E com isso, ele nos coleta informações como:
 
-* Ip da máquina
+* IP da máquina
 * Hostname
 * Memória RAM e seu consumo
 * Memória em Disco
@@ -29,3 +29,4 @@ E com isso, ele nos coleta informações como:
 
 O próximo passo segue com a criação de uma API em PhP para a comunicação com o servidor da empresa.
 Utlizando o MariaDB como banco de dados principal.
+Além de tornar o ITAgent com coleta de dados automática, rodando individualmente em cada máquina.
