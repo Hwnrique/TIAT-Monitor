@@ -4,3 +4,5 @@
 *.tmp
 *.log
 .env
+backend/data/*
+!backend/data/.gitkeep

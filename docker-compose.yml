@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: it-monitor-backend
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      - ./backend/src:/var/www/html
+      - ./backend/data:/var/www/data
+
+    restart: unless-stopped

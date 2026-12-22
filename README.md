@@ -28,5 +28,5 @@ E com isso, ele nos coleta informações como:
 * Informações sobre seu sistema
 
 O próximo passo segue com a criação de uma API em PhP para a comunicação com o servidor da empresa.
-Utlizando o MariaDB como banco de dados principal.
+Utlizando o SQLite como banco de dados principal.
 Além de tornar o ITAgent com coleta de dados automática, rodando individualmente em cada máquina.
