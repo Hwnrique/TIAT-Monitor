@@ -5,12 +5,14 @@ namespace ITMonitor.Agent.Models;
 public class MachineMetrics
 {
     public string MachineId { get; set; } = string.Empty;
-    
+
     public DateTime CollectedAt { get; set; }
 
     public SystemInfo System { get; set; } = new();
 
     public CpuInfo Cpu { get; set; } = new();
+
+    public CpuUsageInfo CpuUsage { get; set; } = new();
 
     public MemoryInfo Memory { get; set; } = new();
 
