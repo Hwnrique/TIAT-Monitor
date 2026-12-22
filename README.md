@@ -30,3 +30,40 @@ E com isso, ele nos coleta informações como:
 O próximo passo segue com a criação de uma API em PhP para a comunicação com o servidor da empresa.
 Utlizando o SQLite como banco de dados principal.
 Além de tornar o ITAgent com coleta de dados automática, rodando individualmente em cada máquina.
+
+## Parte 2 - Implementando o Docker ao Projeto
+
+Tomei a decisão de usar PhP com Apache no backend para melhor comunicação com o servidor interno da empresa.
+Com isso, implemento o Docker para melhorar o processo de desenvolvimento.
+Atualmente eu programo o sistema em 3 máquinas diferentes.
+
+* Meu computador pessoal
+* Computador 01 do setor de Suporte
+* Computador 03 do setor de Suporte
+
+Aproveitando tudo isso para aperfeiçar conhecimentos em Docker e versionamento de código.
+
+### Configurando o ambiente Docker
+
+Após ter o repositório clonado e acessar a pasta TIAT-Monitor/, rode o comando:
+
+```bash
+docker compose build
+```
+Para construir a imagem do Docker. Ele irá ler o docker-compose.yml, localizar o Dockerfile e baixar a 
+imagem PhP junto com o Apache.
+
+Após isso, basta executar o ambiente em segundo plano:
+
+```bash
+docker compose up -d
+```
+
+E verificar se está funcionando corretamente:
+
+```bash
+docker compose ps
+```
+
+E pronto, terá acesso ao ambiente Docker conigurado para dar continuidade ao desenvolvimento.
+Essa é a magia do Docker.
