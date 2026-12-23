@@ -10,19 +10,19 @@ public class DiskUsageCollector
         using var readCounter = new PerformanceCounter(
             "PhysicalDisk",
             "Disk Read Bytes/sec",
-            "__Total"
+            "_Total"
         );
 
         using var writeCounter = new PerformanceCounter(
             "PhysicalDisk",
             "Disk Write Bytes/sec",
-            "__Total"
+            "_Total"
         );
 
         using var activeTimeCounter = new PerformanceCounter(
             "PhysicalDisk",
             "% Disk Time",
-            "__Total"
+            "_Total"
         );
 
         readCounter.NextValue();
