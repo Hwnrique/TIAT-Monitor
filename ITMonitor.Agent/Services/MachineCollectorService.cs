@@ -9,6 +9,7 @@ public class MachineCollectorService
     private readonly CpuCollector _cpuCollector;
     private readonly CpuUsageCollector _cpuUsageCollector;
     private readonly MemoryCollector _memoryCollector;
+    private readonly MemoryUsageCollector _memoryUsageCollector;
     private readonly StorageCollector _storageCollector;
     private readonly NetworkCollector _networkCollector;
     private readonly MachineIdentityService _identityService;
@@ -21,6 +22,7 @@ public class MachineCollectorService
         _cpuCollector = new CpuCollector();
         _cpuUsageCollector = new CpuUsageCollector();
         _memoryCollector = new MemoryCollector();
+        _memoryUsageCollector = new MemoryUsageCollector();
         _storageCollector = new StorageCollector();
         _networkCollector = new NetworkCollector();
         _identityService = new MachineIdentityService();
@@ -59,6 +61,12 @@ public class MachineCollectorService
                 "MemoryCollector",
                 _memoryCollector.Collect,
                 new MemoryInfo()
+            ),
+
+            MemoryUsage = TryCollect(
+                "Memory Usage",
+                _memoryUsageCollector.Collect,
+                new MemoryUsageInfo()
             ),
 
             Storage = TryCollect(
