@@ -8,7 +8,7 @@ public class MemoryUsageCollector
     public MemoryUsageInfo Collect()
     {
         using var searcher = new ManagementObjectSearcher(
-            "SELECT CommittedBytes, CommitLimit, PagesPerSec" +
+            "SELECT CommittedBytes, CommitLimit, PagesPerSec " +
             "FROM Win32_PerfFormattedData_PerfOS_Memory"
         );
 
@@ -27,9 +27,9 @@ public class MemoryUsageCollector
 
         double pagesPerSecond = Convert.ToDouble(memory["PagesPerSec"]);
 
-        double committedGB = committedBytes / 1024 * 1024 * 1024;
+        double committedGB = committedBytes / 1024 / 1024 / 1024;
 
-        double commitLimitGB = commitLimitBytes / 1024 * 1024 * 1024;
+        double commitLimitGB = commitLimitBytes / 1024 / 1024 / 1024;
 
         double usagePercentage = commitLimitBytes > 0 ? (committedBytes / commitLimitBytes) * 100 : 0;
 
