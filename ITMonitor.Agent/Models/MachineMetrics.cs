@@ -24,5 +24,7 @@ public class MachineMetrics
 
     public List<NetworkInfo> Network { get; set; } = new();
 
+    public ConnectivityInfo Connectivity { get; set; } = new();
+
     public List<CollectionError> CollectionErrors { get; set; } = new();
 }

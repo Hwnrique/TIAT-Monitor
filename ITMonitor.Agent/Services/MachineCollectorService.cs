@@ -13,6 +13,7 @@ public class MachineCollectorService
     private readonly StorageCollector _storageCollector;
     private readonly DiskUsageCollector _diskUsageCollector;
     private readonly NetworkCollector _networkCollector;
+    private readonly ConnectivityCollector _connectivityCollector;
     private readonly MachineIdentityService _identityService;
 
     private List<CollectionError> _errors = new();
@@ -26,6 +27,7 @@ public class MachineCollectorService
         _memoryUsageCollector = new MemoryUsageCollector();
         _storageCollector = new StorageCollector();
         _networkCollector = new NetworkCollector();
+        _connectivityCollector = new ConnectivityCollector("https://www.google.com");
         _identityService = new MachineIdentityService();
         _diskUsageCollector = new DiskUsageCollector();
     }
@@ -81,6 +83,11 @@ public class MachineCollectorService
                 "NetworkCollector",
                 _networkCollector.Collect,
                 new List<NetworkInfo>()
+            ),
+            Connectivity = TryCollect(
+                "ConnectivityCollector",
+                _connectivityCollector.Collect,
+                new ConnectivityInfo()
             ),
             DiskUsage = TryCollect(
                 "Disk Usage",
