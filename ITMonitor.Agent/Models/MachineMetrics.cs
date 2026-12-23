@@ -19,6 +19,8 @@ public class MachineMetrics
     public MemoryUsageInfo MemoryUsage { get; set; } = new();
 
     public List<StorageInfo> Storage { get; set; } = new();
+    
+    public DiskUsageInfo DiskUsage { get; set; } = new();
 
     public List<NetworkInfo> Network { get; set; } = new();
 

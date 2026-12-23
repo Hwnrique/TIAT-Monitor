@@ -11,6 +11,7 @@ public class MachineCollectorService
     private readonly MemoryCollector _memoryCollector;
     private readonly MemoryUsageCollector _memoryUsageCollector;
     private readonly StorageCollector _storageCollector;
+    private readonly DiskUsageCollector _diskUsageCollector;
     private readonly NetworkCollector _networkCollector;
     private readonly MachineIdentityService _identityService;
 
@@ -26,6 +27,7 @@ public class MachineCollectorService
         _storageCollector = new StorageCollector();
         _networkCollector = new NetworkCollector();
         _identityService = new MachineIdentityService();
+        _diskUsageCollector = new DiskUsageCollector();
     }
 
     public MachineMetrics CollectAll()
@@ -79,6 +81,11 @@ public class MachineCollectorService
                 "NetworkCollector",
                 _networkCollector.Collect,
                 new List<NetworkInfo>()
+            ),
+            DiskUsage = TryCollect(
+                "Disk Usage",
+                _diskUsageCollector.Collect,
+                new DiskUsageInfo()
             ),
 
             CollectionErrors = _errors
