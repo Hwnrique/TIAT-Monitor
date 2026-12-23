@@ -21,15 +21,14 @@ Sendo ele o comando padrão para projetos em C#.
 
 E com isso, ele nos coleta informações como:
 
+* Criação de um ID próprio para cada máquina
 * IP da máquina
 * Hostname
 * Memória RAM e seu consumo
 * Memória em Disco
 * Informações sobre seu sistema
-
-O próximo passo segue com a criação de uma API em PhP para a comunicação com o servidor da empresa.
-Utlizando o SQLite como banco de dados principal.
-Além de tornar o ITAgent com coleta de dados automática, rodando individualmente em cada máquina.
+* Status da CPU e seu consumo
+* Informações sobre a Rede
 
 ## Parte 2 - Implementando o Docker ao Projeto
 
@@ -67,3 +66,14 @@ docker compose ps
 
 E pronto, terá acesso ao ambiente Docker conigurado para dar continuidade ao desenvolvimento.
 Essa é a magia do Docker.
+
+## Parte 3 - Criação do Backend
+
+Com a criação do backend foi necessário algumas modificações nos seguintes arquivos:
+
+- Dockerfile
+- docker-compose.yml
+
+Para deixar a pasta backend em total sintonia com o docker, sem a necessidade de atualizações manuais.
+
+O backend segue em desenvolvimento numa branch separada.
